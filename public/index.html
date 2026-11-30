@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vibe Video Studio · D5cult</title>
+  <meta name="description" content="在浏览器里编排镜头、调整动效和字幕，再渲染为竖屏视频。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; media-src 'self' blob:">
+  <link rel="icon" href="./favicon.png">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.mjs"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./" aria-label="D5cult Vibe Video Studio">
+      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>D5cult <small>VIDEO STUDIO</small></span>
+    </a>
+    <div class="bar-actions">
+      <input id="project-file" type="file" accept="application/json,.json" hidden>
+      <button id="import" class="quiet" type="button">导入工程</button>
+      <button id="save" class="quiet" type="button">保存工程</button>
+      <button id="export" class="primary" type="button" disabled>导出视频 <span aria-hidden="true">↓</span></button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-heading">
+      <div>
+        <h1 id="page-heading">Vibe Video Studio</h1>
+        <p>编排镜头和动效，预览画面，再在浏览器里渲染成片。</p>
+      </div>
+      <span class="project-time"><strong id="total-time">22 秒</strong> · 竖屏 9:16</span>
+    </section>
+
+    <div class="workspace">
+      <section class="rail" aria-labelledby="storyboard-heading">
+        <div class="section-heading">
+          <h2 id="storyboard-heading">分镜</h2><span id="scene-count">4 个镜头</span>
+        </div>
+        <label class="label" for="project-title">作品名</label>
+        <input id="project-title" maxlength="52" spellcheck="false">
+        <div id="scenes" class="scene-list" aria-label="选择镜头"></div>
+        <div class="scene-actions">
+          <button id="add-scene" class="small-button" type="button">＋ 新增镜头</button>
+          <button id="duplicate-scene" class="small-button" type="button">复制</button>
+        </div>
+        <section class="assignment" aria-label="版本与示例">
+          <h3>版本对照</h3>
+          <p>保存当前版本。改完后切换预览，在同一帧看差异。</p>
+          <button id="checkpoint" class="small-button" type="button">保存对照版本</button>
+          <a class="example-link" href="./ice-cup.json" download>下载「冰杯水珠」示例 ↓</a>
+        </section>
+      </section>
+
+      <section class="viewer" aria-labelledby="viewer-heading">
+        <div class="viewer-top">
+          <h2 id="viewer-heading">短片预览</h2>
+          <div class="segmented" role="group" aria-label="预览版本">
+            <button id="current" type="button" aria-pressed="true">当前</button>
+            <button id="before" type="button" aria-pressed="false" disabled>修改前</button>
+          </div>
+        </div>
+        <div class="stage">
+          <canvas id="film" width="720" height="1280" role="img" aria-label="视频画面"></canvas>
+        </div>
+        <div class="transport">
+          <button id="play" type="button" aria-label="播放"><span aria-hidden="true">▶</span></button>
+          <label class="sr-only" for="scrubber">播放进度</label>
+          <input id="scrubber" type="range" min="0" max="528" step="1" value="0">
+          <output id="clock" for="scrubber">00:00 / 00:22</output>
+        </div>
+      </section>
+
+      <section class="inspector" aria-labelledby="scene-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="scene-heading">镜头 01</h2>
+          </div>
+          <div class="clip-tools" aria-label="镜头顺序">
+            <button id="move-earlier" class="small-button" type="button" aria-label="上移镜头">↑</button>
+            <button id="move-later" class="small-button" type="button" aria-label="下移镜头">↓</button>
+            <button id="remove-scene" class="small-button" type="button">删除</button>
+          </div>
+        </div>
+        <form id="scene-form">
+          <label class="field">屏幕标题<input id="scene-title" maxlength="36" spellcheck="false"></label>
+          <label class="field">揭晓字幕（可选）<textarea id="caption" rows="3" maxlength="110" spellcheck="false"></textarea></label>
+          <div class="twocol">
+            <label class="field">本幕时长（秒）<input id="duration" type="number" min="2" max="12" step="0.5"></label>
+            <label class="field">从第几秒揭晓<input id="cue" type="number" min="0" step="0.5"></label>
+          </div>
+          <button id="jump-cue" class="cue-link" type="button">跳到本幕揭晓</button>
+          <label class="field">画面模板<select id="visual"></select></label>
+          <div class="twocol" id="card-labels" hidden>
+            <label class="field">第一张卡<input id="card-a" maxlength="20"></label>
+            <label class="field">揭晓的卡<input id="card-b" maxlength="20"></label>
+          </div>
+          <label class="field">资料出处（可选）<input id="source" type="url" placeholder="https://…" maxlength="500" spellcheck="false" autocomplete="off"></label>
+          <a id="source-link" target="_blank" rel="noopener noreferrer" hidden>打开出处 ↗</a>
+          <div class="checks" id="hints" aria-live="polite"></div>
+          <label class="field note">制作备注<textarea id="note" rows="2" maxlength="350" placeholder="记下待补内容、配乐或节奏想法。"></textarea></label>
+        </form>
+        <button id="export-srt" class="small-button record" type="button">下载 SRT 字幕 ↓</button>
+      </section>
+    </div>
+
+    <footer class="status-wrap">
+      <p id="status" role="status">作品暂存在这台电脑的浏览器中。</p>
+      <label for="format">导出格式 <select id="format" aria-label="导出格式"></select></label>
+      <button id="export-draft" class="quiet" type="button" disabled>导出前 10 秒</button>
+      <progress id="progress" max="100" value="0" hidden aria-label="视频导出进度"></progress>
+    </footer>
+    <p class="open-source-links">
+      <a href="https://github.com/D5cult/vibe-video-studio" target="_blank" rel="noopener noreferrer">项目源码 ↗</a>
+      <a href="./sample.mp4" target="_blank" rel="noopener noreferrer">观看样片 ↗</a>
+      <a href="./third-party-notices.txt" target="_blank" rel="noopener noreferrer">第三方许可 ↗</a>
+    </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "title": "冰杯外面的水珠从哪来？",
+  "note": "",
+  "scenes": [
+    {
+      "title": "冰杯外面为什么会湿？",
+      "caption": "把杯子外面擦干。过一会儿，水珠又出现了。你猜它从哪里来？",
+      "duration": 5,
+      "cue": 0.5,
+      "visual": "compare",
+      "cardA": "擦干杯壁",
+      "cardB": "水珠又出现",
+      "source": ""
+    },
+    {
+      "title": "用两个杯子做个对比",
+      "caption": "用一样的杯子，一个装冰水，一个装常温水，擦干外壁再观察。",
+      "duration": 6,
+      "cue": 1.5,
+      "visual": "compare",
+      "cardA": "常温水杯",
+      "cardB": "冰水杯",
+      "source": "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle"
+    },
+    {
+      "title": "答案藏在空气里",
+      "caption": "杯壁附近的空气冷却，里面的水蒸气可以变成小水滴。",
+      "duration": 7,
+      "cue": 2.5,
+      "visual": "compare",
+      "cardA": "空气里的水蒸气",
+      "cardB": "杯壁上的液态水",
+      "source": "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle"
+    },
+    {
+      "title": "换个地方还能找到吗？",
+      "caption": "水蒸气变成液态水叫凝结。找找眼镜起雾是不是类似的现象。",
+      "duration": 5,
+      "cue": 0.5,
+      "visual": "plain",
+      "source": "https://www.usgs.gov/media/images/water-condensing-chilled-eye-glasses-can-be-annoying"
+    }
+  ]
+}

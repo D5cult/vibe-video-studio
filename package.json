@@ -1,0 +1,27 @@
+{
+  "name": "vibe-video-studio",
+  "version": "0.1.0",
+  "description": "A browser-based motion graphics editor and programmatic video renderer.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/D5cult/vibe-video-studio.git"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "test": "node --test",
+    "test:browser": "node scripts/browser-check.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "1.66.5"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

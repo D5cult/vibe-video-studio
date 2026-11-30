@@ -1,0 +1,11 @@
+name: Animation example
+description: Propose an original motion graphics project.
+title: "[Example] "
+body:
+  - type: textarea
+    id: storyboard
+    attributes:
+      label: Storyboard and visual idea
+      description: Include what changes on screen and any sources or asset credits.
+    validations:
+      required: true
